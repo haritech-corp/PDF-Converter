@@ -2,273 +2,97 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title data-i18n="page.title">Kompres PDF — Meja Dokumen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kompres PDF — Converty</title>
+<meta name="description" content="Perkecil ukuran PDF di peramban tanpa mengunggahnya.">
+<meta name="theme-color" content="#0a3f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 7a3 3 0 013-3h11v18a3 3 0 01-3 3H4z' fill='%23ffb627'/%3E%3Cpath d='M12 10h10l6 6v9a3 3 0 01-3 3H12z' fill='%230f766e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="watermark" aria-hidden="true"><span>haritech</span></div>
-
-<div id="drag-overlay" class="drag-overlay">
-  <div class="drag-overlay-inner">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-    <p data-i18n="drag.text">Lepaskan file di sini</p>
-  </div>
+<header data-header></header>
+<main>
+<div class="wrap tool-page" id="tool">
+<div class="title"><h1 data-en="Compress PDF">Kompres PDF</h1><p data-en="Shrink PDFs for email or application forms.">Perkecil PDF untuk email atau formulir pendaftaran.</p></div>
+<button class="dropzone" id="drop" type="button"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><strong data-en="Add PDFs">Tambah PDF</strong><span class="muted" data-en=".pdf format">Format .pdf</span></span></button>
+<ul class="files" id="files"></ul>
+<div class="actions">
+<label class="field"><span data-en="Method">Cara</span><select id="mode"><option value="keep" data-en="Keep text selectable">Teks tetap bisa disalin</option><option value="raster" data-en="Smallest (pages become images)">Terkecil (halaman jadi gambar)</option></select></label>
+  <label class="field"><span data-en="Image quality">Kualitas gambar</span><select id="quality"><option value="high" data-en="High">Tinggi</option><option value="mid" selected data-en="Medium">Sedang</option><option value="low" data-en="Low">Rendah</option></select></label>
+  <button class="btn" id="run" type="button" disabled data-en="Compress">Kompres</button>
 </div>
-
-<div class="container">
-
-<header class="site-header">
-  <a href="index.html" class="back-link">&larr; <span data-i18n="site.title">Meja Dokumen</span></a>
-  <div class="lang-toggle">
-    <button class="lang-btn active" data-lang="id" onclick="setLang('id')">ID</button>
-    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-  </div>
-</header>
-
-<div class="page-title">
-  <h1 data-i18n="tool.title">Kompres PDF</h1>
-  <p data-i18n="tool.desc">Perkecil ukuran berkas PDF.</p>
+<p class="note" data-en="The first method shrinks photos inside the PDF. Text-only files may not get much smaller.">Cara pertama mengecilkan foto di dalam PDF. Kalau isinya hanya teks, ukurannya mungkin tidak banyak berubah.</p>
+<div id="out"></div>
 </div>
-
-<div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Pilih berkas PDF">
-  <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-  <div class="dz-title" data-i18n="dropzone.text">Seret berkas atau klik untuk memilih</div>
-  <div class="dz-sub" data-i18n="dropzone.sub">Format .pdf</div>
-  <input type="file" id="file-input" accept="application/pdf" multiple>
-</div>
-
-<ul class="file-list" id="file-list"></ul>
-
-<div class="options-row">
-  <div class="field">
-    <label for="quality" data-i18n="quality.label">Kualitas</label>
-    <select id="quality">
-      <option value="high" data-i18n="quality.high">Tinggi</option>
-      <option value="balanced" selected data-i18n="quality.balanced">Sedang</option>
-      <option value="low" data-i18n="quality.low">Rendah</option>
-    </select>
-  </div>
-  <button class="btn" id="run-btn" disabled data-i18n="btn.action">Kompres</button>
-</div>
-
-<div class="status" id="status"></div>
-<div class="result" id="result"></div>
-
-<p class="note" data-i18n="note">Catatan: halaman dikonversi ke gambar. Teks tidak bisa disalin pada hasil kompresi.</p>
-
-</div>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-left">
-      <p data-i18n="footer.privacy">Privasi: semua pemrosesan lokal.</p>
-      <p><a href="index.html" data-i18n="footer.back">&larr; Kembali</a></p>
-    </div>
-    <div class="footer-right">
-      <p><span class="brand-badge">haritech</span></p>
-    </div>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</main>
+<footer data-footer></footer>
+<script src="app.js"></script>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const C = Converty, { L } = C, $ = id => document.getElementById(id);
+const tray = C.tray($('files'), { reorder: false, onChange: items => {
+  $('tool').classList.toggle('has-files', items.length > 0);
+  $('run').disabled = items.filter(i => !i.error).length < 1;
+  $('out').replaceChildren(); // hasil lama tidak lagi cocok dengan daftar
+} });
+C.picker($('drop'), { kinds: ['pdf'], multiple: true, onFiles: f => tray.add(f) });
 
-const i18n = {
-  id: {
-    'site.title':'Meja Dokumen','page.title':'Kompres PDF — Meja Dokumen',
-    'tool.title':'Kompres PDF','tool.desc':'Perkecil ukuran berkas PDF.',
-    'dropzone.text':'Seret berkas atau klik untuk memilih','dropzone.sub':'Format .pdf',
-    'quality.label':'Kualitas','quality.high':'Tinggi','quality.balanced':'Sedang','quality.low':'Rendah',
-    'btn.action':'Kompres',
-    'note':'Catatan: halaman dikonversi ke gambar. Teks tidak bisa disalin pada hasil kompresi.',
-    'footer.privacy':'Privasi: semua pemrosesan lokal.','footer.back':'← Kembali',
-    'status.progress':'Memproses {0} — halaman {1} dari {2}...','status.done':'Selesai.',
-    'btn.up':'Naik','btn.down':'Turun','btn.remove':'Hapus',
-    'stamp.label':'SELESAI',
-    'size.orig':'Ukuran asli {0} → hasil {1}','size.saved':'(turun {0}%)','size.unsaved':'(tidak lebih kecil)',
-    'zip.label':'{0} berkas dalam .zip','dl.single':'Unduh {0}','dl.zip':'Unduh pdf-terkompresi.zip',
-    'drag.text':'Lepaskan file di sini'
-  },
-  en: {
-    'site.title':'Document Desk','page.title':'Compress PDF — Document Desk',
-    'tool.title':'Compress PDF','tool.desc':'Reduce PDF file size.',
-    'dropzone.text':'Drop files or click to select','dropzone.sub':'.pdf format',
-    'quality.label':'Quality','quality.high':'High','quality.balanced':'Balanced','quality.low':'Low',
-    'btn.action':'Compress',
-    'note':'Note: pages are converted to images. Text will not be selectable.',
-    'footer.privacy':'Privacy: all processing is local.','footer.back':'← Back',
-    'status.progress':'Processing {0} — page {1} of {2}...','status.done':'Done.',
-    'btn.up':'Up','btn.down':'Down','btn.remove':'Remove',
-    'stamp.label':'DONE',
-    'size.orig':'Original {0} → result {1}','size.saved':'(reduced {0}%)','size.unsaved':'(not smaller)',
-    'zip.label':'{0} files in .zip','dl.single':'Download {0}','dl.zip':'Download pdf-compressed.zip',
-    'drag.text':'Drop files here'
+const Q = { high: { q: .8, max: 2200, scale: 2.1 }, mid: { q: .65, max: 1500, scale: 1.6 }, low: { q: .45, max: 1000, scale: 1.15 } };
+
+// Kecilkan foto JPEG di dalam PDF; teks dan vektor tidak disentuh
+async function keepText(bytes, o) {
+  const { PDFDocument, PDFName, PDFRawStream, PDFArray } = PDFLib;
+  const doc = await PDFDocument.load(bytes, { updateMetadata: false }), N = s => PDFName.of(s), ctx = doc.context;
+  for (const [ref, obj] of ctx.enumerateIndirectObjects()) {
+    if (!(obj instanceof PDFRawStream) || obj.dict.get(N('Subtype')) !== N('Image')) continue;
+    let filter = obj.dict.lookup(N('Filter')); if (filter instanceof PDFArray && filter.size() === 1) filter = filter.lookup(0);
+    if (filter !== N('DCTDecode') || obj.dict.has(N('Decode')) || obj.dict.has(N('Mask'))) continue;
+    let cs = obj.dict.lookup(N('ColorSpace')), ok = cs === N('DeviceRGB') || cs === N('DeviceGray');
+    if (cs instanceof PDFArray && cs.lookup(0) === N('ICCBased')) { const n = cs.lookup(1).dict.lookup(N('N')).asNumber(); ok = n === 3 || n === 1; }
+    if (!ok) continue; // CMYK dan ruang warna khusus dibiarkan
+    try {
+      // imageOrientation none: PDF mengabaikan rotasi EXIF, jadi kita juga
+      const bmp = await createImageBitmap(new Blob([obj.contents], { type: 'image/jpeg' }), { imageOrientation: 'none' });
+      const k = Math.min(1, o.max / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+      const data = new Uint8Array(await (await C.toBlob(c, 'image/jpeg', o.q)).arrayBuffer());
+      if (data.length >= obj.contents.length) continue;
+      const dict = obj.dict.clone(ctx);
+      dict.set(N('Width'), ctx.obj(c.width)); dict.set(N('Height'), ctx.obj(c.height)); dict.set(N('ColorSpace'), N('DeviceRGB'));
+      dict.set(N('BitsPerComponent'), ctx.obj(8)); dict.set(N('Filter'), N('DCTDecode')); dict.delete(N('DecodeParms'));
+      ctx.assign(ref, PDFRawStream.of(dict, data));
+    } catch (e) { console.warn('Gambar dilewati', e); }
   }
-};
-var lang = 'id';
-
-function t(key) {
-  var str = i18n[lang] && i18n[lang][key];
-  if (str === undefined) return key;
-  for (var i = 1; i < arguments.length; i++) str = str.replace('{' + (i - 1) + '}', arguments[i]);
-  return str;
+  return doc.save({ useObjectStreams: true });
 }
-
-function setLang(l) {
-  lang = l; document.documentElement.lang = l;
-  document.querySelectorAll('[data-i18n]').forEach(function(el) {
-    var key = el.getAttribute('data-i18n');
-    if (i18n[l] && i18n[l][key] !== undefined) el.textContent = i18n[l][key];
-  });
-  document.querySelectorAll('.lang-btn').forEach(function(btn) {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === l);
-  });
-  localStorage.setItem('lang', l);
-}
-(function(){ var s = localStorage.getItem('lang'); if (s && s !== 'id') setLang(s); })();
-
-function bytesToSize(bytes) {
-  if (bytes === 0) return '0 B';
-  var u = ['B','KB','MB','GB'];
-  var i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), u.length - 1);
-  return (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 2) + ' ' + u[i];
-}
-function downloadBlob(blob, name) {
-  var url = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = url; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-}
-function setStatus(el, text) { el.textContent = text || ''; el.classList.toggle('err', false); }
-function setError(el, text) { el.textContent = text || ''; el.classList.toggle('err', true); }
-function stripExt(name) { var i = name.lastIndexOf('.'); return i > 0 ? name.slice(0, i) : name; }
-function fileKey(f) { return f.name + '_' + f.size + '_' + f.lastModified; }
-
-// --- Global drag overlay ---
-var dragOverlay = document.getElementById('drag-overlay');
-document.addEventListener('dragenter', function(e) { e.preventDefault(); if (!dragOverlay.dataset.entered) { dragOverlay.dataset.entered = '1'; dragOverlay.style.display = 'flex'; } });
-document.addEventListener('dragover', function(e) { e.preventDefault(); });
-document.addEventListener('dragleave', function(e) { if (!e.relatedTarget || e.relatedTarget === document.body || e.relatedTarget === document.documentElement) { delete dragOverlay.dataset.entered; dragOverlay.style.display = 'none'; } });
-document.addEventListener('drop', function(e) { e.preventDefault(); delete dragOverlay.dataset.entered; dragOverlay.style.display = 'none'; var dt = e.dataTransfer; if (dt && dt.files && dt.files.length) addFiles(dt.files); });
-
-// --- PDF Thumbnail ---
-function loadPdfThumbnail(file, imgEl) {
-  file.arrayBuffer().then(function(buf) {
-    return pdfjsLib.getDocument({ data: buf }).promise;
-  }).then(function(pdf) { return pdf.getPage(1); })
-  .then(function(page) {
-    var vp = page.getViewport({ scale: .3 });
-    var c = document.createElement('canvas');
-    c.width = vp.width; c.height = vp.height;
-    return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function(){ return c; });
-  }).then(function(c) { imgEl.src = c.toDataURL(); imgEl.style.display = 'block'; })
-  .catch(function(){ imgEl.style.display = 'none'; });
-}
-
-// --- File list ---
-var files = [], listEl = document.getElementById('file-list'), runBtn = document.getElementById('run-btn');
-function renderList() {
-  listEl.innerHTML = '';
-  files.forEach(function(f, idx) {
-    var li = document.createElement('li');
-    var thumb = document.createElement('img');
-    thumb.className = 'thumb'; thumb.alt = ''; thumb.style.display = 'none';
-    li.appendChild(thumb);
-    loadPdfThumbnail(f, thumb);
-    var name = document.createElement('span'); name.className = 'fname'; name.textContent = f.name; li.appendChild(name);
-    var size = document.createElement('span'); size.className = 'fsize'; size.textContent = bytesToSize(f.size); li.appendChild(size);
-    var up = document.createElement('button'); up.className = 'move'; up.type = 'button'; up.innerHTML = '&uarr;'; up.disabled = idx === 0;
-    up.addEventListener('click', function(){ var t = files[idx-1]; files[idx-1] = files[idx]; files[idx] = t; renderList(); });
-    li.appendChild(up);
-    var dn = document.createElement('button'); dn.className = 'move'; dn.type = 'button'; dn.innerHTML = '&darr;'; dn.disabled = idx === files.length - 1;
-    dn.addEventListener('click', function(){ var t = files[idx+1]; files[idx+1] = files[idx]; files[idx] = t; renderList(); });
-    li.appendChild(dn);
-    var rm = document.createElement('button'); rm.type = 'button'; rm.innerHTML = '&times;';
-    rm.addEventListener('click', function(){ files.splice(idx, 1); renderList(); });
-    li.appendChild(rm);
-    listEl.appendChild(li);
-  });
-  runBtn.disabled = files.length < 1;
-}
-
-var dropEl = document.getElementById('dropzone'), inputEl = document.getElementById('file-input');
-dropEl.addEventListener('click', function(){ inputEl.click(); });
-dropEl.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputEl.click(); } });
-inputEl.addEventListener('change', function() { addFiles(inputEl.files); inputEl.value = ''; });
-['dragenter','dragover'].forEach(function(ev) { dropEl.addEventListener(ev, function(e) { e.preventDefault(); e.stopPropagation(); dropEl.classList.add('dragover'); }); });
-['dragleave','drop'].forEach(function(ev) { dropEl.addEventListener(ev, function(e) { e.preventDefault(); e.stopPropagation(); dropEl.classList.remove('dragover'); }); });
-dropEl.addEventListener('drop', function(e) { var dt = e.dataTransfer; if (dt && dt.files && dt.files.length) addFiles(dt.files); });
-
-function addFiles(fl) {
-  var seen = {}; files.forEach(function(f){ seen[fileKey(f)] = true; });
-  Array.prototype.forEach.call(fl, function(f) { if (!seen[fileKey(f)]) { files.push(f); seen[fileKey(f)] = true; } });
-  renderList();
-}
-
-// --- Compress ---
-var statusEl = document.getElementById('status'), resultEl = document.getElementById('result'), qualitySel = document.getElementById('quality');
-var PRESETS = {
-  high:     { renderScale: 1.0, jpegQuality: 0.35 },
-  balanced: { renderScale: 1.5, jpegQuality: 0.60 },
-  low:      { renderScale: 2.0, jpegQuality: 0.80 }
-};
-function stampResult(el, label) {
-  var s = document.createElement('div'); s.className = 'stamp';
-  s.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ' + label;
-  el.appendChild(s);
-}
-function addDownloadRow(el, blob, filename, note) {
-  var row = document.createElement('div'); row.className = 'result-row';
-  var a = document.createElement('a'); a.className = 'dl-link'; a.href = '#';
-  a.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ' + t('dl.single', filename);
-  a.addEventListener('click', function(e) { e.preventDefault(); downloadBlob(blob, filename); });
-  row.appendChild(a);
-  if (note) { var n = document.createElement('span'); n.className = 'size-note'; n.textContent = note; row.appendChild(n); }
-  el.appendChild(row);
-}
-async function compressOne(file, preset) {
-  var buf = await file.arrayBuffer(); var pdf = await pdfjsLib.getDocument({ data: buf }).promise; var doc = null;
-  for (var i = 1; i <= pdf.numPages; i++) {
-    setStatus(statusEl, t('status.progress', file.name, i, pdf.numPages));
-    var page = await pdf.getPage(i); var bv = page.getViewport({ scale: 1 }); var rv = page.getViewport({ scale: preset.renderScale });
-    var c = document.createElement('canvas'); c.width = rv.width; c.height = rv.height; var ctx = c.getContext('2d');
-    await page.render({ canvasContext: ctx, viewport: rv }).promise;
-    var du = c.toDataURL('image/jpeg', preset.jpegQuality); var ori = bv.width > bv.height ? 'l' : 'p';
-    if (!doc) doc = new jspdf.jsPDF({ orientation: ori, unit: 'pt', format: [bv.width, bv.height] });
-    else doc.addPage([bv.width, bv.height], ori);
-    doc.addImage(du, 'JPEG', 0, 0, bv.width, bv.height);
+async function raster(bytes, o, tick) {
+  const pdf = await C.openPdf(bytes), out = await PDFLib.PDFDocument.create();
+  for (let n = 1; n <= pdf.numPages; n++) {
+    await tick(n, pdf.numPages);
+    const v = (await pdf.getPage(n)).getViewport({ scale: 1 }), c = await C.renderPage(pdf, n, o.scale);
+    const e = await out.embedJpg(await (await C.toBlob(c, 'image/jpeg', o.q)).arrayBuffer());
+    out.addPage([v.width, v.height]).drawImage(e, { x: 0, y: 0, width: v.width, height: v.height });
   }
-  return doc.output('blob');
+  pdf.destroy(); return out.save();
 }
-runBtn.addEventListener('click', async function() {
-  var fl = files.slice(); if (!fl.length) return;
-  runBtn.disabled = true; resultEl.innerHTML = ''; var preset = PRESETS[qualitySel.value];
-  try {
-    var outputs = [];
-    for (var i = 0; i < fl.length; i++) { var blob = await compressOne(fl[i], preset); outputs.push({ name: stripExt(fl[i].name) + '-kompres.pdf', blob: blob, originalSize: fl[i].size }); }
-    setStatus(statusEl, t('status.done')); stampResult(resultEl, t('stamp.label'));
-    if (outputs.length === 1) {
-      var o = outputs[0]; var pct = Math.round((1 - o.blob.size / o.originalSize) * 100);
-      var note = t('size.orig', bytesToSize(o.originalSize), bytesToSize(o.blob.size)) + ' ' + (pct > 0 ? t('size.saved', pct) : t('size.unsaved'));
-      addDownloadRow(resultEl, o.blob, o.name, note);
-    } else {
-      var zip = new JSZip(); outputs.forEach(function(o){ zip.file(o.name, o.blob); }); var zipBlob = await zip.generateAsync({ type: 'blob' });
-      var row = document.createElement('div'); row.className = 'result-row';
-      var a = document.createElement('a'); a.className = 'dl-link'; a.href = '#';
-      a.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ' + t('dl.zip');
-      a.addEventListener('click', function(e){ e.preventDefault(); downloadBlob(zipBlob, 'pdf-terkompresi.zip'); }); row.appendChild(a);
-      var n = document.createElement('span'); n.className = 'size-note'; n.textContent = t('zip.label', outputs.length); row.appendChild(n);
-      resultEl.appendChild(row);
-    }
-  } catch (err) { console.error(err); setError(statusEl, err.message); }
-  finally { runBtn.disabled = false; }
+C.job($('run'), $('out'), async step => {
+  await C.load('pdflib');
+  const files = tray.files(), items = [], o = Q[$('quality').value], keep = $('mode').value === 'keep';
+  let same = 0;
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i], bytes = await f.arrayBuffer();
+    await step(L('Mengompres ', 'Compressing ') + f.name, i / files.length);
+    if (!C.confirmSigned(bytes)) return null;
+    const res = keep ? await keepText(bytes, o) : await raster(bytes, o, (n, t) => step(f.name + ' — ' + n + '/' + t, (i + n / t) / files.length));
+    const smaller = res.length < f.size * .98; if (!smaller) same++;
+    items.push({ name: C.stem(f.name) + '-kompres.pdf', blob: smaller ? new Blob([res], { type: 'application/pdf' }) : f,
+      note: smaller ? C.size(f.size) + ' → ' + C.size(res.length) + ' (−' + Math.round((1 - res.length / f.size) * 100) + '%)' : L('Sudah ringkas, berkas asli dipertahankan', 'Already compact, original kept') });
+  }
+  return { items, zipName: 'pdf-kompres.zip', note: same ? L('Berkas yang tidak bisa mengecil tetap seperti aslinya.', 'Files that could not shrink are unchanged.') : null };
 });
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </body>
 </html>

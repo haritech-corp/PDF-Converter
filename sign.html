@@ -2,667 +2,158 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title data-i18n="page.title">Tanda Tangan — Meja Dokumen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tanda Tangan — Converty</title>
+<meta name="description" content="Bubuhkan tanda tangan ke PDF, foto, atau dokumen Word di peramban.">
+<meta name="theme-color" content="#0a3f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 7a3 3 0 013-3h11v18a3 3 0 01-3 3H4z' fill='%23ffb627'/%3E%3Cpath d='M12 10h10l6 6v9a3 3 0 01-3 3H12z' fill='%230f766e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Sacramento&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="watermark" aria-hidden="true"><span>haritech</span></div>
-
-<div id="drag-overlay" class="drag-overlay">
-  <div class="drag-overlay-inner">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-    <p data-i18n="drag.text">Lepaskan file di sini</p>
-  </div>
-</div>
-
-<div class="container">
-
-<header class="site-header">
-  <a href="index.html" class="back-link">&larr; <span data-i18n="site.title">Meja Dokumen</span></a>
-  <div class="lang-toggle">
-    <button class="lang-btn active" data-lang="id" onclick="setLang('id')">ID</button>
-    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-  </div>
-</header>
-
-<div class="page-title">
-  <h1 data-i18n="tool.title">Tanda Tangan</h1>
-  <p data-i18n="tool.desc">Bubuhkan tanda tangan ke PDF, gambar, atau dokumen.</p>
-</div>
-
-<div class="sign-layout">
-  <div class="sign-pad-section">
-    <h2 class="sign-section-title" data-i18n="sign.pad">Tanda Tangan</h2>
-    <div class="sign-canvas-wrap" tabindex="0">
-      <canvas id="sign-canvas" class="sign-canvas" width="794" height="400"></canvas>
-    </div>
-    <div class="sign-actions">
-      <button class="btn btn-outline" id="sign-clear-btn" data-i18n="sign.clear">Hapus</button>
-      <button class="btn btn-outline" id="sign-upload-btn" data-i18n="sign.upload">Unggah</button>
-      <input type="file" id="sign-upload-input" accept="image/png,image/jpeg">
-    </div>
-    <img id="sign-preview" class="sign-preview-img" alt="Pratinjau tanda tangan">
-  </div>
-
-  <div class="sign-target-section">
-    <h2 class="sign-section-title" data-i18n="sign.target">Berkas Target</h2>
-    <div class="dropzone" id="target-dropzone" tabindex="0" role="button" aria-label="Pilih berkas target" style="padding:20px 16px">
-      <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      <div class="dz-title" data-i18n="sign.target.text">Seret berkas atau klik untuk memilih</div>
-      <div class="dz-sub" data-i18n="sign.target.sub">Format .pdf / .png / .jpg / .docx</div>
-      <input type="file" id="target-file-input" accept="application/pdf,image/png,image/jpeg,.docx">
-    </div>
-    <ul class="file-list" id="target-file-list" style="margin-top:0"></ul>
-  </div>
-</div>
-
-<div class="sign-position-section">
-  <h2 class="sign-section-title" data-i18n="sign.position">Posisi & Ukuran</h2>
-  <div class="sign-presets">
-    <button class="sign-preset active" data-preset="lb" data-i18n="pos.lb">Kiri Bawah</button>
-    <button class="sign-preset" data-preset="rb" data-i18n="pos.rb">Kanan Bawah</button>
-    <button class="sign-preset" data-preset="ct" data-i18n="pos.ct">Tengah</button>
-    <button class="sign-preset" data-preset="cs" data-i18n="pos.cs">Kustom</button>
-  </div>
-  <div id="sign-custom-controls" style="display:none">
-    <div class="sign-custom-row">
-      <div class="field"><label>X</label><input type="range" id="sign-pos-x" min="0" max="100" value="50"><span class="fsize" id="sign-pos-x-val">50%</span></div>
-      <div class="field"><label>Y</label><input type="range" id="sign-pos-y" min="0" max="100" value="50"><span class="fsize" id="sign-pos-y-val">50%</span></div>
-    </div>
-  </div>
-  <div class="sign-scale-section">
-    <label data-i18n="sign.scale">Ukuran</label>
-    <input type="range" id="sign-scale" min="25" max="200" value="100">
-    <span class="fsize" id="sign-scale-val">100%</span>
-  </div>
-</div>
-
-<div class="preview-section">
-  <h2 class="sign-section-title" data-i18n="sign.preview">Pratinjau</h2>
-  <div class="preview-wrap">
-    <canvas id="preview-canvas"></canvas>
-    <p class="preview-hint" data-i18n="sign.hint">Seret tanda tangan untuk menyesuaikan posisi</p>
-    <div class="preview-empty" id="preview-empty" data-i18n="sign.preview.empty">Unggah berkas untuk melihat pratinjau</div>
-  </div>
-</div>
-
-<div class="options-row">
-  <button class="btn" id="sign-run-btn" disabled data-i18n="sign.run">Bubuhkan Tanda Tangan</button>
-</div>
-
-<div class="status" id="status"></div>
-<div class="result" id="result"></div>
-
-</div>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-left">
-      <p data-i18n="footer.privacy">Privasi: semua pemrosesan lokal.</p>
-      <p><a href="index.html" data-i18n="footer.back">&larr; Kembali</a></p>
-    </div>
-    <div class="footer-right">
-      <p><span class="brand-badge">haritech</span></p>
-    </div>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<header data-header></header>
+<main>
+<div class="wrap tool-page" id="tool">
+<div class="title"><h1 data-en="Sign">Tanda tangan</h1><p data-en="Put your signature exactly where it belongs. What you see is what you get.">Taruh tanda tangan tepat di tempatnya. Hasilnya sama dengan yang Anda lihat di pratinjau.</p></div>
+<button class="dropzone" id="drop" type="button"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><strong data-en="Choose a document">Pilih dokumen</strong><span class="muted" data-en=".pdf, .docx, .png, .jpg, .webp">.pdf, .docx, .png, .jpg, .webp</span></span></button>
+<div class="work" id="work" hidden>
+<div class="stage-wrap" id="stage"></div>
+<div class="side">
+<section class="panel"><h2 data-en="Your signature">Tanda tangan Anda</h2>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="draw" aria-selected="true" data-en="Draw">Gambar</button><button type="button" role="tab" data-tab="type" aria-selected="false" data-en="Type">Ketik</button><button type="button" role="tab" data-tab="up" aria-selected="false" data-en="Upload">Unggah</button></div>
+<div data-pane="draw"><div class="pad"><canvas id="pad" aria-label="Area tanda tangan"></canvas></div></div>
+<div data-pane="type" hidden><input class="typed" id="typed" type="text" maxlength="40" placeholder="Nama Anda" aria-label="Nama"><div class="fonts" id="fonts"></div></div>
+<div data-pane="up" hidden><button class="up-view" id="upview" type="button"><span data-en="Choose a signature photo">Pilih foto tanda tangan</span></button><input type="file" id="upfile" accept="image/png,image/jpeg,image/webp" hidden>
+<label class="check"><input type="checkbox" id="clean" checked><span data-en="Remove paper background">Hapus latar kertas</span></label></div>
+<div class="pad-row" id="inkrow"><button class="ink" type="button" data-c="#111827" style="--c:#111827" aria-label="Hitam" aria-pressed="true"></button><button class="ink" type="button" data-c="#1d3fae" style="--c:#1d3fae" aria-label="Biru" aria-pressed="false"></button><button class="icon-btn" id="undo" type="button" aria-label="Urungkan"></button><button class="icon-btn" id="clear" type="button" aria-label="Bersihkan"></button></div>
+<button class="btn wide" id="use" type="button" disabled data-en="Place on this page">Taruh di halaman ini</button></section>
+<section class="panel"><div class="docname"><span class="fname" id="docname"></span><button class="btn ghost small" id="change" type="button" data-en="Change">Ganti</button></div>
+<button class="btn wide" id="run" type="button" disabled style="margin-top:12px" data-en="Save document">Simpan dokumen</button>
+<p class="note" data-en="This is a signature image, not a certified electronic signature.">Ini tanda tangan berupa gambar, bukan tanda tangan elektronik tersertifikasi.</p></section>
+</div></div>
+<div id="out"></div></div>
+</main>
+<footer data-footer></footer>
+<script src="app.js"></script>
+<script src="placer.js"></script>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const C = Converty, { L } = C, $ = id => document.getElementById(id);
 
-const i18n = {
-  id: {
-    'site.title':'Meja Dokumen','page.title':'Tanda Tangan — Meja Dokumen',
-    'tool.title':'Tanda Tangan','tool.desc':'Bubuhkan tanda tangan ke PDF, gambar, atau dokumen.',
-    'sign.pad':'Tanda Tangan','sign.clear':'Hapus','sign.upload':'Unggah',
-    'sign.target':'Berkas Target','sign.target.text':'Seret berkas atau klik untuk memilih','sign.target.sub':'Format .pdf / .png / .jpg / .docx',
-    'sign.position':'Posisi & Ukuran','pos.lb':'Kiri Bawah','pos.rb':'Kanan Bawah','pos.ct':'Tengah','pos.cs':'Kustom',
-    'sign.scale':'Ukuran','sign.preview':'Pratinjau','sign.hint':'Seret tanda tangan untuk menyesuaikan posisi','sign.preview.empty':'Unggah berkas untuk melihat pratinjau',
-    'sign.run':'Bubuhkan Tanda Tangan',
-    'footer.privacy':'Privasi: semua pemrosesan lokal.','footer.back':'← Kembali',
-    'status.progress':'Memproses...','status.done':'Selesai.',
-    'stamp.label':'SELESAI','dl.single':'Unduh {0}',
-    'drag.text':'Lepaskan file di sini','sign.no.signature':'Buat atau unggah tanda tangan terlebih dahulu.',
-    'sign.no.file':'Pilih berkas target terlebih dahulu.'
-  },
-  en: {
-    'site.title':'Document Desk','page.title':'Sign — Document Desk',
-    'tool.title':'Sign','tool.desc':'Add signature to PDF, image, or document.',
-    'sign.pad':'Signature','sign.clear':'Clear','sign.upload':'Upload',
-    'sign.target':'Target File','sign.target.text':'Drop file or click to select','sign.target.sub':'.pdf / .png / .jpg / .docx format',
-    'sign.position':'Position & Size','pos.lb':'Left Bottom','pos.rb':'Right Bottom','pos.ct':'Center','pos.cs':'Custom',
-    'sign.scale':'Size','sign.preview':'Preview','sign.hint':'Drag signature to adjust position','sign.preview.empty':'Upload a file to see preview',
-    'sign.run':'Apply Signature',
-    'footer.privacy':'Privacy: all processing is local.','footer.back':'← Back',
-    'status.progress':'Processing...','status.done':'Done.',
-    'stamp.label':'DONE','dl.single':'Download {0}',
-    'drag.text':'Drop files here','sign.no.signature':'Draw or upload a signature first.',
-    'sign.no.file':'Select a target file first.'
-  }
-};
-var lang = 'id';
-
-function t(key) {
-  var str = i18n[lang] && i18n[lang][key];
-  if (str === undefined) return key;
-  for (var i = 1; i < arguments.length; i++) str = str.replace('{' + (i - 1) + '}', arguments[i]);
-  return str;
-}
-function setLang(l) {
-  lang = l; document.documentElement.lang = l;
-  document.querySelectorAll('[data-i18n]').forEach(function(el) {
-    var key = el.getAttribute('data-i18n');
-    if (i18n[l] && i18n[l][key] !== undefined) el.textContent = i18n[l][key];
-  });
-  document.querySelectorAll('.lang-btn').forEach(function(btn) {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === l);
-  });
-  localStorage.setItem('lang', l);
-}
-(function(){ var s = localStorage.getItem('lang'); if (s && s !== 'id') setLang(s); })();
-
-function bytesToSize(bytes) {
-  if (bytes === 0) return '0 B';
-  var u = ['B','KB','MB','GB'];
-  var i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), u.length - 1);
-  return (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 2) + ' ' + u[i];
-}
-function downloadBlob(blob, name) {
-  var url = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = url; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-}
-function setStatus(el, text) { el.textContent = text || ''; el.classList.toggle('err', false); }
-function setError(el, text) { el.textContent = text || ''; el.classList.toggle('err', true); }
-function stripExt(name) { var i = name.lastIndexOf('.'); return i > 0 ? name.slice(0, i) : name; }
-
-// --- State ---
-var activePreset = 'lb';
-var customX = 50, customY = 50;
-var scalePct = 100;
-var signaturePngBlob = null;
-var targetFile = null;
-
-var state = {
-  previewImg: null,
-  docW: 794,
-  docH: 1123,
-};
-var sigPreviewImg = new Image();
-var isDragging = false;
-var dragOffsetX = 0, dragOffsetY = 0;
-
-// --- Global drag overlay ---
-var dragOverlay = document.getElementById('drag-overlay');
-document.addEventListener('dragenter', function(e) { e.preventDefault(); if (!dragOverlay.dataset.entered) { dragOverlay.dataset.entered = '1'; dragOverlay.style.display = 'flex'; } });
-document.addEventListener('dragover', function(e) { e.preventDefault(); });
-document.addEventListener('dragleave', function(e) { if (!e.relatedTarget || e.relatedTarget === document.body || e.relatedTarget === document.documentElement) { delete dragOverlay.dataset.entered; dragOverlay.style.display = 'none'; } });
-document.addEventListener('drop', function(e) { e.preventDefault(); delete dragOverlay.dataset.entered; dragOverlay.style.display = 'none'; var dt = e.dataTransfer; if (dt && dt.files && dt.files.length) addTargetFile(dt.files[0]); });
-
-// --- Signature Pad ---
-var signCanvas = document.getElementById('sign-canvas');
-var signCtx = signCanvas.getContext('2d');
-var signDrawing = false;
-
-function setupSignCanvas() {
-  signCtx.strokeStyle = '#000';
-  signCtx.lineWidth = 2.5;
-  signCtx.lineCap = 'round';
-  signCtx.lineJoin = 'round';
-}
-setupSignCanvas();
-
-function getCanvasPos(e) {
-  var rect = signCanvas.getBoundingClientRect();
-  return {
-    x: (e.clientX - rect.left) * (signCanvas.width / rect.width),
-    y: (e.clientY - rect.top) * (signCanvas.height / rect.height)
-  };
-}
-
-signCanvas.addEventListener('pointerdown', function(e) {
-  signDrawing = true;
-  var pos = getCanvasPos(e);
-  signCtx.beginPath();
-  signCtx.moveTo(pos.x, pos.y);
-  signCanvas.setPointerCapture(e.pointerId);
-});
-signCanvas.addEventListener('pointermove', function(e) {
-  if (!signDrawing) return;
-  var pos = getCanvasPos(e);
-  signCtx.lineTo(pos.x, pos.y);
-  signCtx.stroke();
-});
-signCanvas.addEventListener('pointerup', function(e) {
-  signDrawing = false;
-  signCtx.closePath();
-  updateSignatureBlob();
-});
-signCanvas.addEventListener('pointerleave', function() {
-  signDrawing = false;
-});
-
-function loadSigPreviewImg() {
-  if (signaturePngBlob) {
-    sigPreviewImg.src = URL.createObjectURL(signaturePngBlob);
-  }
-}
-
-function clearSignature() {
-  signCtx.clearRect(0, 0, signCanvas.width, signCanvas.height);
-  setupSignCanvas();
-  signaturePngBlob = null;
-  document.getElementById('sign-preview').style.display = 'none';
-  document.getElementById('sign-run-btn').disabled = true;
-  sigPreviewImg.src = '';
-  renderPreview();
-}
-document.getElementById('sign-clear-btn').addEventListener('click', clearSignature);
-
-function updateSignatureBlob() {
-  signCanvas.toBlob(function(blob) {
-    signaturePngBlob = blob;
-    document.getElementById('sign-run-btn').disabled = !(blob && targetFile);
-    loadSigPreviewImg();
-    renderPreview();
-  }, 'image/png');
-}
-
-document.getElementById('sign-upload-btn').addEventListener('click', function() {
-  document.getElementById('sign-upload-input').click();
-});
-document.getElementById('sign-upload-input').addEventListener('change', function(e) {
-  var file = e.target.files[0];
-  if (!file) return;
-  var img = new Image();
-  img.onload = function() {
-    var w = signCanvas.width;
-    var h = signCanvas.height;
-    signCtx.clearRect(0, 0, w, h);
-    setupSignCanvas();
-    var r = Math.min(w / img.naturalWidth, h / img.naturalHeight) * 0.85;
-    var dx = (w - img.naturalWidth * r) / 2;
-    var dy = (h - img.naturalHeight * r) / 2;
-    signCtx.drawImage(img, dx, dy, img.naturalWidth * r, img.naturalHeight * r);
-    updateSignatureBlob();
-    var preview = document.getElementById('sign-preview');
-    preview.src = URL.createObjectURL(signaturePngBlob);
-    preview.style.display = 'block';
-  };
-  img.src = URL.createObjectURL(file);
-  e.target.value = '';
-});
-
-// --- Preview ---
-var previewCanvas = document.getElementById('preview-canvas');
-var previewEmpty = document.getElementById('preview-empty');
-var previewHint = document.querySelector('.preview-hint');
-
-async function loadPreviewImage(file) {
-  var ext = file.name.toLowerCase();
-  previewEmpty.style.display = 'none';
-
+$('undo').innerHTML = C.ICON.undo; $('clear').innerHTML = C.ICON.trash;
+let file = null, kind = null, tab = 'draw', color = '#111827';
+const placer = C.placer($('stage'), { onChange: m => { $('run').disabled = !m.length; $('out').replaceChildren(); } });
+const picker = C.picker($('drop'), { kinds: ['pdf', 'docx', 'image'], onFiles: async ([f]) => {
+  if (placer.marks().length && !confirm(L('Ganti dokumen? Tanda tangan yang sudah ditaruh akan hilang.', 'Change document? Placed signatures will be lost.'))) return;
+  C.toast(L('Membuka dokumen…', 'Opening document…'));
+  $('drop').hidden = true; $('work').hidden = false;
   try {
-    if (ext.endsWith('.pdf')) {
-      var buf = await file.arrayBuffer();
-      var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-      var page = await pdf.getPage(1);
-      var fullVp = page.getViewport({ scale: 1 });
-      state.docW = fullVp.width;
-      state.docH = fullVp.height;
-      var vp = page.getViewport({ scale: Math.min(1200 / fullVp.width, 0.75) });
-      var c = document.createElement('canvas');
-      c.width = vp.width;
-      c.height = vp.height;
-      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-      state.previewImg = new Image();
-      state.previewImg.onload = function() { renderPreview(); };
-      state.previewImg.src = c.toDataURL();
-    } else if (ext.match(/\.(png|jpg|jpeg)$/)) {
-      state.previewImg = new Image();
-      state.previewImg.onload = function() {
-        state.docW = state.previewImg.naturalWidth;
-        state.docH = state.previewImg.naturalHeight;
-        renderPreview();
-      };
-      state.previewImg.src = URL.createObjectURL(file);
-    } else if (ext.endsWith('.docx')) {
-      var buf = await file.arrayBuffer();
-      var result = await mammoth.convertToHtml({ arrayBuffer: buf });
-      var div = document.createElement('div');
-      div.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;width:595px;background:#fff;padding:20px;font-family:Calibri,Segoe UI,Arial,sans-serif;font-size:11pt;line-height:1.4;';
-      div.innerHTML = '<style>body{margin:0;padding:0}h1{font-size:16pt}h2{font-size:13pt}p{margin:0 0 6pt}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px}</style>' + result.value.slice(0, 1500);
-      document.body.appendChild(div);
-      await new Promise(function(r) { setTimeout(r, 150); });
-      var c = await html2canvas(div, { scale: 0.5, useCORS: true, allowTaint: true, logging: false });
-      document.body.removeChild(div);
-      state.docW = c.width * 2;
-      state.docH = c.height * 2;
-      state.previewImg = new Image();
-      state.previewImg.onload = function() { renderPreview(); };
-      state.previewImg.src = c.toDataURL();
+    const k = C.kind(f);
+    if (k === 'image') await placer.loadImage(f);
+    else { const b = await C.toPdfBytes(f); if (!C.confirmSigned(b)) throw null; await placer.loadPdf(b); }
+    file = f; kind = k; $('docname').textContent = f.name; sizePad();
+  } catch (err) {
+    if (!file) { $('drop').hidden = false; $('work').hidden = true; }
+    if (err) { console.error(err); C.toast(C.errorText(err)); }
+  }
+} });
+$('change').onclick = () => picker.open();
+
+/* Papan gambar: goresan disimpan sebagai titik, jadi tetap tajam saat layar diputar */
+const pad = $('pad'), pctx = pad.getContext('2d'); let strokes = [], live = null;
+function ink(ctx, list, k, ox, oy) {
+  ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = 2.6 * k;
+  list.forEach(s => {
+    const p = s.map(([x, y]) => [(x - ox) * k, (y - oy) * k]);
+    ctx.beginPath();
+    if (p.length < 3) { ctx.arc(p[0][0], p[0][1], 1.8 * k, 0, 7); ctx.fill(); return; }
+    ctx.moveTo(...p[0]);
+    for (let i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+    ctx.lineTo(...p[p.length - 1]); ctx.stroke();
+  });
+}
+function drawPad() { pctx.clearRect(0, 0, pad.width, pad.height); ink(pctx, strokes, pad.width / (pad.clientWidth || 1), 0, 0); refresh(); }
+function sizePad() { if (!pad.clientWidth) return; const d = devicePixelRatio || 1; pad.width = pad.clientWidth * d; pad.height = pad.clientHeight * d; drawPad(); }
+new ResizeObserver(sizePad).observe(pad);
+const at = e => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+pad.addEventListener('pointerdown', e => { if (e.button || live) return; e.preventDefault(); pad.setPointerCapture(e.pointerId); live = { id: e.pointerId, s: [at(e)] }; strokes.push(live.s); drawPad(); });
+pad.addEventListener('pointermove', e => { if (!live || e.pointerId !== live.id) return; const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (ev.length ? ev : [e]).forEach(x => live.s.push(at(x))); drawPad(); });
+['pointerup', 'pointercancel'].forEach(t => pad.addEventListener(t, () => { live = null; }));
+$('undo').onclick = () => { strokes.pop(); drawPad(); };
+$('clear').onclick = () => { strokes = []; $('typed').value = ''; typed(); drawPad(); };
+document.querySelectorAll('.ink').forEach(b => b.onclick = () => { color = b.dataset.c; document.querySelectorAll('.ink').forEach(o => o.setAttribute('aria-pressed', String(o === b))); drawPad(); typed(); });
+
+/* Ketik */
+const FONTS = ['Caveat', 'Dancing Script', 'Sacramento']; let font = FONTS[0];
+function typed() {
+  $('fonts').replaceChildren(...FONTS.map(f => C.h('button', { type: 'button', style: "font-family:'" + f + "',cursive;color:" + color, 'aria-pressed': String(f === font), onclick: () => { font = f; typed(); } }, $('typed').value || L('Nama Anda', 'Your name'))));
+  $('typed').placeholder = L('Nama Anda', 'Your name'); refresh();
+}
+$('typed').oninput = typed; C.onLang(typed);
+
+/* Unggah */
+let upImg = null, upUrl = null;
+$('upview').onclick = () => $('upfile').click();
+$('upfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { upImg = await C.loadImage(f); cleanUpload(); } catch (x) { C.toast(C.errorText(x)); } };
+$('clean').onchange = () => upImg && cleanUpload();
+function cleanUpload() {
+  const k = Math.min(1, 1400 / Math.max(upImg.naturalWidth, upImg.naturalHeight)), c = document.createElement('canvas');
+  c.width = Math.max(1, upImg.naturalWidth * k | 0); c.height = Math.max(1, upImg.naturalHeight * k | 0);
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(upImg, 0, 0, c.width, c.height);
+  if ($('clean').checked) {
+    // Terang kertas diambil per petak agar bayangan foto ikut hilang
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data, G = 24, gw = Math.ceil(c.width / G), gh = Math.ceil(c.height / G), paper = new Float32Array(gw * gh);
+    const lum = i => p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11;
+    for (let y = 0; y < c.height; y++) for (let X = 0; X < c.width; X++) { const i = (y * c.width + X) * 4, g = (y / G | 0) * gw + (X / G | 0); if (p[i + 3] > 200) paper[g] = Math.max(paper[g], lum(i)); }
+    for (let y = 0; y < c.height; y++) for (let X = 0; X < c.width; X++) {
+      const i = (y * c.width + X) * 4, gx = X / G | 0, gy = y / G | 0; let b = 1;
+      for (let a = -1; a < 2; a++) for (let e = -1; e < 2; e++) { const q = gx + a, w = gy + e; if (q >= 0 && w >= 0 && q < gw && w < gh) b = Math.max(b, paper[w * gw + q]); }
+      p[i + 3] = p[i + 3] * Math.max(0, Math.min(1, (.8 - lum(i) / b) / .25));
     }
-  } catch (e) {
-    console.error('Preview load failed:', e);
-    previewEmpty.style.display = 'block';
-    previewEmpty.textContent = 'Gagal memuat pratinjau';
+    x.putImageData(d, 0, 0);
   }
+  upUrl = trim(c);
+  $('upview').replaceChildren(upUrl ? C.h('img', { src: upUrl.src, alt: L('Tanda tangan', 'Signature') }) : L('Tanda tangan tidak terbaca. Coba foto lain.', 'No signature found. Try another photo.')); refresh();
 }
-
-function getSigPreviewCoords() {
-  if (!state.previewImg || !sigPreviewImg.complete || !signaturePngBlob) return null;
-  var wrap = previewCanvas.parentElement;
-  var maxW = wrap.clientWidth - 24 || 600;
-  var maxH = 500;
-  var fit = Math.min(maxW / state.docW, maxH / state.docH, 1);
-  var sigDocW = 100 * (scalePct / 100);
-  var sigDocH = sigDocW * (sigPreviewImg.naturalHeight / sigPreviewImg.naturalWidth);
-  var pos = getSignPosition(state.docW, state.docH, sigDocW, sigDocH);
-  return {
-    fit: fit,
-    x: pos.x * fit,
-    y: pos.y * fit,
-    w: sigDocW * fit,
-    h: sigDocH * fit,
-    sigDocW: sigDocW,
-    sigDocH: sigDocH
-  };
+// Buang ruang kosong supaya ukuran dan posisi mengikuti goresannya
+function trim(c) {
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let l = c.width, r = -1, t = c.height, b = -1;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 24) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y; }
+  if (r < l) return null;
+  const o = document.createElement('canvas'), m = 4; o.width = r - l + 1 + m * 2; o.height = b - t + 1 + m * 2;
+  o.getContext('2d').drawImage(c, m - l, m - t); return { src: o.toDataURL('image/png'), ar: o.width / o.height };
 }
-
-function renderPreview() {
-  var ctx = previewCanvas.getContext('2d');
-  if (!state.previewImg || !sigPreviewImg.complete || !signaturePngBlob) {
-    ctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-    previewHint.style.display = 'none';
-    if (!targetFile) previewEmpty.style.display = 'block';
-    return;
+async function signature() {
+  if (tab === 'up') return upUrl;
+  const c = document.createElement('canvas'), x = c.getContext('2d');
+  if (tab === 'draw') { c.width = pad.clientWidth * 3; c.height = pad.clientHeight * 3; ink(x, strokes, 3, 0, 0); }
+  else {
+    const f = "120px '" + font + "', cursive"; await document.fonts.load(f, $('typed').value); x.font = f;
+    c.width = x.measureText($('typed').value).width + 160; c.height = 300; x.font = f; x.fillStyle = color; x.fillText($('typed').value, 80, 180);
   }
-  previewEmpty.style.display = 'none';
-  var wrap = previewCanvas.parentElement;
-  var maxW = wrap.clientWidth - 24 || 600;
-  var maxH = 500;
-  var fit = Math.min(maxW / state.docW, maxH / state.docH, 1);
-  var pw = Math.round(state.docW * fit);
-  var ph = Math.round(state.docH * fit);
-  if (previewCanvas.width !== pw || previewCanvas.height !== ph) {
-    previewCanvas.width = pw;
-    previewCanvas.height = ph;
-  }
-  ctx.clearRect(0, 0, pw, ph);
-  ctx.drawImage(state.previewImg, 0, 0, pw, ph);
-  var sigW = 100 * (scalePct / 100);
-  var sigH = sigW * (sigPreviewImg.naturalHeight / sigPreviewImg.naturalWidth);
-  var pos = getSignPosition(state.docW, state.docH, sigW, sigH);
-  var px = pos.x * fit;
-  var py = pos.y * fit;
-  var sw = sigW * fit;
-  var sh = sigH * fit;
-  ctx.drawImage(sigPreviewImg, px, py, sw, sh);
-  ctx.save();
-  ctx.strokeStyle = 'rgba(15,118,110,0.5)';
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([5, 4]);
-  ctx.strokeRect(px, py, sw, sh);
-  ctx.restore();
-  previewHint.style.display = 'block';
+  return trim(c);
 }
-
-// --- Drag on preview ---
-function handlePreviewPointerDown(e) {
-  if (!state.previewImg || !sigPreviewImg.complete || !signaturePngBlob) return;
-  var rect = previewCanvas.getBoundingClientRect();
-  var mx = (e.clientX - rect.left) * (previewCanvas.width / rect.width);
-  var my = (e.clientY - rect.top) * (previewCanvas.height / rect.height);
-  var sig = getSigPreviewCoords();
-  if (!sig) return;
-  if (mx >= sig.x - 4 && mx <= sig.x + sig.w + 4 && my >= sig.y - 4 && my <= sig.y + sig.h + 4) {
-    isDragging = true;
-    dragOffsetX = mx - sig.x;
-    dragOffsetY = my - sig.y;
-    previewCanvas.setPointerCapture(e.pointerId);
-    previewCanvas.style.cursor = 'grabbing';
-  }
-}
-
-function handlePreviewPointerMove(e) {
-  if (!isDragging) return;
-  var rect = previewCanvas.getBoundingClientRect();
-  var mx = (e.clientX - rect.left) * (previewCanvas.width / rect.width);
-  var my = (e.clientY - rect.top) * (previewCanvas.height / rect.height);
-  var sig = getSigPreviewCoords();
-  if (!sig) return;
-  var docX = Math.max(0, Math.min(state.docW - sig.sigDocW, (mx - dragOffsetX) / sig.fit));
-  var docY = Math.max(0, Math.min(state.docH - sig.sigDocH, (my - dragOffsetY) / sig.fit));
-  activePreset = 'cs';
-  customX = state.docW - sig.sigDocW > 0 ? Math.round((docX / (state.docW - sig.sigDocW)) * 100) : 0;
-  customY = state.docH - sig.sigDocH > 0 ? Math.round((docY / (state.docH - sig.sigDocH)) * 100) : 0;
-  customX = Math.max(0, Math.min(100, customX));
-  customY = Math.max(0, Math.min(100, customY));
-  updatePositionUI();
-  renderPreview();
-}
-
-function handlePreviewPointerUp() {
-  if (isDragging) {
-    isDragging = false;
-    previewCanvas.style.cursor = 'grab';
-  }
-}
-
-previewCanvas.addEventListener('pointerdown', handlePreviewPointerDown);
-previewCanvas.addEventListener('pointermove', handlePreviewPointerMove);
-previewCanvas.addEventListener('pointerup', handlePreviewPointerUp);
-previewCanvas.addEventListener('pointerleave', handlePreviewPointerUp);
-
-function updatePositionUI() {
-  document.querySelectorAll('.sign-preset').forEach(function(b) {
-    b.classList.toggle('active', b.getAttribute('data-preset') === activePreset);
-  });
-  document.getElementById('sign-custom-controls').style.display = activePreset === 'cs' ? 'block' : 'none';
-  document.getElementById('sign-pos-x').value = customX;
-  document.getElementById('sign-pos-x-val').textContent = customX + '%';
-  document.getElementById('sign-pos-y').value = customY;
-  document.getElementById('sign-pos-y-val').textContent = customY + '%';
-}
-
-// --- Target file ---
-var targetFileListEl = document.getElementById('target-file-list');
-var targetDropzone = document.getElementById('target-dropzone');
-var targetInput = document.getElementById('target-file-input');
-
-function renderTargetFile() {
-  targetFileListEl.innerHTML = '';
-  if (!targetFile) return;
-  var li = document.createElement('li');
-  li.innerHTML = '<span class="thumb-placeholder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>'
-    + '<span class="fname">' + targetFile.name + '</span>'
-    + '<span class="fsize">' + bytesToSize(targetFile.size) + '</span>'
-    + '<button type="button" id="target-remove-btn">&times;</button>';
-  li.querySelector('#target-remove-btn').addEventListener('click', function() {
-    targetFile = null;
-    state.previewImg = null;
-    renderTargetFile();
-    renderPreview();
-    document.getElementById('sign-run-btn').disabled = !(signaturePngBlob && targetFile);
-    previewEmpty.style.display = 'block';
-    previewHint.style.display = 'none';
-  });
-  targetFileListEl.appendChild(li);
-  document.getElementById('sign-run-btn').disabled = !(signaturePngBlob && targetFile);
-}
-
-function addTargetFile(file) {
-  targetFile = file;
-  renderTargetFile();
-  loadPreviewImage(file);
-}
-
-targetDropzone.addEventListener('click', function() { targetInput.click(); });
-targetInput.addEventListener('change', function() { if (targetInput.files[0]) addTargetFile(targetInput.files[0]); targetInput.value = ''; });
-['dragenter','dragover'].forEach(function(ev) { targetDropzone.addEventListener(ev, function(e) { e.preventDefault(); e.stopPropagation(); targetDropzone.classList.add('dragover'); }); });
-['dragleave','drop'].forEach(function(ev) { targetDropzone.addEventListener(ev, function(e) { e.preventDefault(); e.stopPropagation(); targetDropzone.classList.remove('dragover'); }); });
-targetDropzone.addEventListener('drop', function(e) { var dt = e.dataTransfer; if (dt && dt.files && dt.files.length) addTargetFile(dt.files[0]); });
-
-// --- Position controls ---
-document.querySelectorAll('.sign-preset').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    document.querySelectorAll('.sign-preset').forEach(function(b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-    activePreset = btn.getAttribute('data-preset');
-    document.getElementById('sign-custom-controls').style.display = activePreset === 'cs' ? 'block' : 'none';
-    renderPreview();
-  });
+function refresh() { $('use').disabled = !(tab === 'draw' ? strokes.length : tab === 'type' ? $('typed').value.trim() : upUrl); }
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach(o => o.setAttribute('aria-selected', String(o === b)));
+  document.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== tab; });
+  $('inkrow').hidden = tab === 'up'; $('undo').hidden = tab !== 'draw'; refresh();
 });
-
-document.getElementById('sign-pos-x').addEventListener('input', function() {
-  customX = parseInt(this.value);
-  document.getElementById('sign-pos-x-val').textContent = customX + '%';
-  renderPreview();
-});
-document.getElementById('sign-pos-y').addEventListener('input', function() {
-  customY = parseInt(this.value);
-  document.getElementById('sign-pos-y-val').textContent = customY + '%';
-  renderPreview();
-});
-document.getElementById('sign-scale').addEventListener('input', function() {
-  scalePct = parseInt(this.value);
-  document.getElementById('sign-scale-val').textContent = scalePct + '%';
-  renderPreview();
-});
-
-function getSignPosition(pageW, pageH, sigW, sigH) {
-  var margin = 30;
-  switch (activePreset) {
-    case 'lb': return { x: margin, y: pageH - sigH - margin };
-    case 'rb': return { x: pageW - sigW - margin, y: pageH - sigH - margin };
-    case 'ct': return { x: (pageW - sigW) / 2, y: (pageH - sigH) / 2 };
-    case 'cs': return { x: (pageW - sigW) * (customX / 100), y: (pageH - sigH) * (customY / 100) };
-  }
-}
-
-// --- Sign processing ---
-var statusEl = document.getElementById('status');
-var resultEl = document.getElementById('result');
-
-async function signPdf(pdfBytes, sigBytes) {
-  var pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
-  var pngImage = await pdfDoc.embedPng(sigBytes);
-  var pages = pdfDoc.getPages();
-  for (var i = 0; i < pages.length; i++) {
-    var page = pages[i];
-    var pw = page.getWidth();
-    var ph = page.getHeight();
-    var sigW = 100 * (scalePct / 100);
-    var sigH = sigW * (pngImage.height / pngImage.width);
-    var pos = getSignPosition(pw, ph, sigW, sigH);
-    page.drawImage(pngImage, { x: pos.x, y: pos.y, width: sigW, height: sigH });
-  }
-  return pdfDoc.save();
-}
-
-async function signImage(imgFile, sigBytes) {
-  return new Promise(function(resolve, reject) {
-    var img = new Image();
-    img.onload = function() {
-      var sigImg = new Image();
-      sigImg.onload = function() {
-        var w = img.naturalWidth;
-        var h = img.naturalHeight;
-        var sigW = 150 * (scalePct / 100);
-        var sigH = sigW * (sigImg.naturalHeight / sigImg.naturalWidth);
-        var pos = getSignPosition(w, h, sigW, sigH);
-        var c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        var ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-        ctx.drawImage(sigImg, pos.x, pos.y, sigW, sigH);
-        var ext = imgFile.name.match(/\.(png|jpg|jpeg)$/i);
-        var mime = ext && (ext[1].toLowerCase() === 'png') ? 'image/png' : 'image/jpeg';
-        c.toBlob(function(b) { resolve(b); }, mime, mime === 'image/png' ? undefined : 0.92);
-      };
-      sigImg.onerror = reject;
-      sigImg.src = URL.createObjectURL(sigBytes);
-    };
-    img.onerror = reject;
-    img.src = URL.createObjectURL(imgFile);
-  });
-}
-
-async function signDocx(docxBytes, sigBytes) {
-  var result = await mammoth.convertToHtml({ arrayBuffer: docxBytes });
-  var surface = document.createElement('div');
-  surface.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;width:794px;background:#fff;padding:36px;font-family:Calibri,Segoe UI,Arial,Helvetica,sans-serif;font-size:11pt;line-height:1.35;color:#000;';
-  surface.innerHTML = '<style>body{margin:0;padding:0}h1{font-size:16pt}h2{font-size:13pt}p{margin:0 0 6pt}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px}</style>' + result.value;
-  document.body.appendChild(surface);
-  await document.fonts.ready;
-  await new Promise(function(r) { requestAnimationFrame(r); });
-  await new Promise(function(r) { setTimeout(r, 150); });
-  return new Promise(function(resolve, reject) {
-    var doc = new jspdf.jsPDF('p', 'pt', 'a4');
-    doc.html(surface, {
-      x: 20, y: 20, width: 555, windowWidth: 794,
-      html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
-      callback: async function(finishedDoc) {
-        document.body.removeChild(surface);
-        var pdfBytes = finishedDoc.output('arraybuffer');
-        try {
-          var signedBytes = await signPdf(pdfBytes, sigBytes);
-          resolve(signedBytes);
-        } catch (e) { reject(e); }
-      }
-    });
-  });
-}
-
-document.getElementById('sign-run-btn').addEventListener('click', async function() {
-  if (!signaturePngBlob) { setError(statusEl, t('sign.no.signature')); return; }
-  if (!targetFile) { setError(statusEl, t('sign.no.file')); return; }
-  var runBtn = document.getElementById('sign-run-btn');
-  runBtn.disabled = true;
-  resultEl.innerHTML = '';
-  setStatus(statusEl, t('status.progress'));
-  try {
-    var sigBytes = await signaturePngBlob.arrayBuffer();
-    var buf = await targetFile.arrayBuffer();
-    var ext = targetFile.name.toLowerCase();
-    var outBytes, outName, outType;
-
-    if (ext.endsWith('.pdf')) {
-      outBytes = await signPdf(buf, sigBytes);
-      outName = stripExt(targetFile.name) + '-ditandatangani.pdf';
-      outType = 'application/pdf';
-    } else if (ext.endsWith('.png') || ext.endsWith('.jpg') || ext.endsWith('.jpeg')) {
-      var blob = await signImage(targetFile, signaturePngBlob);
-      outBytes = await blob.arrayBuffer();
-      outName = stripExt(targetFile.name) + '-ditandatangani.' + (ext.endsWith('.png') ? 'png' : 'jpg');
-      outType = blob.type;
-    } else if (ext.endsWith('.docx')) {
-      outBytes = await signDocx(buf, sigBytes);
-      outName = stripExt(targetFile.name) + '-ditandatangani.pdf';
-      outType = 'application/pdf';
-    } else {
-      throw new Error('Format tidak didukung');
-    }
-
-    setStatus(statusEl, t('status.done'));
-    var s = document.createElement('div'); s.className = 'stamp';
-    s.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ' + t('stamp.label');
-    resultEl.appendChild(s);
-    var a = document.createElement('a'); a.className = 'dl-link'; a.href = '#';
-    a.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ' + t('dl.single', outName);
-    a.addEventListener('click', function(e) { e.preventDefault(); downloadBlob(new Blob([outBytes], { type: outType }), outName); });
-    resultEl.appendChild(a);
-  } catch (err) { console.error(err); setError(statusEl, err.message); }
-  finally { runBtn.disabled = false; }
+typed();
+$('use').onclick = async () => {
+  const s = await signature(); if (!s) return;
+  placer.add(s.src, s.ar, Math.min(.28, .28 * Math.max(.45, s.ar / 2.5)));
+  if (innerWidth <= 1000) $('stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  C.toast(L('Geser untuk memindah, tarik titik kuning untuk mengubah ukuran.', 'Drag to move, pull the yellow dot to resize.'));
+};
+C.job($('run'), $('out'), async step => {
+  await step(L('Menyimpan dokumen…', 'Saving document…'), .5);
+  const base = C.stem(file.name) + '-ditandatangani';
+  if (kind !== 'image') return { items: [{ name: base + '.pdf', blob: await placer.exportPdf() }] };
+  const png = !/\.jpe?g$/i.test(file.name);
+  return { items: [{ name: base + (png ? '.png' : '.jpg'), blob: await placer.exportImage(png ? 'image/png' : 'image/jpeg') }] };
 });
 </script>
 </body>

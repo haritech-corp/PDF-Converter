@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siapkan e-Meterai — Converty</title>
+<meta name="description" content="Periksa PDF dan tandai ruang sebelum membubuhkan e-Meterai resmi Peruri.">
+<meta name="theme-color" content="#0a3f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 7a3 3 0 013-3h11v18a3 3 0 01-3 3H4z' fill='%23ffb627'/%3E%3Cpath d='M12 10h10l6 6v9a3 3 0 01-3 3H12z' fill='%230f766e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header data-header></header>
+<main>
+<div class="wrap tool-page" id="tool">
+<div class="title"><h1 data-en="Prepare for e-Meterai">Siapkan e-Meterai</h1><p data-en="Check your document and mark the stamp space, then apply the real e-Meterai on an official portal.">Periksa dokumen dan tandai ruang meterai, lalu bubuhkan e-Meterai asli di portal resmi.</p></div>
+<button class="dropzone" id="drop" type="button"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><strong data-en="Choose your signed document">Pilih dokumen yang sudah ditandatangani</strong><span class="muted" data-en=".pdf, .docx, .png, .jpg, .webp">.pdf, .docx, .png, .jpg, .webp</span></span></button>
+<p class="note" id="why" data-en="Converty does not sell or apply e-Meterai. A valid e-Meterai has a unique code and is applied through Peruri’s official system; a pasted picture is not valid.">Converty tidak menjual atau membubuhkan e-Meterai. e-Meterai yang sah punya kode unik dan dibubuhkan lewat sistem resmi Peruri; gambar yang ditempel tidak berlaku.</p>
+<div class="work" id="work" hidden>
+<div class="stage-wrap" id="stage"></div>
+<div class="side">
+<section class="panel"><h2 data-en="Document check">Pemeriksaan dokumen</h2><ul class="checks" id="checks"></ul></section>
+<section class="panel"><h2 data-en="Stamp space">Ruang meterai</h2>
+<button class="btn ghost wide" id="mark" type="button" data-en="Mark space on this page">Tandai ruang di halaman ini</button>
+<button class="btn wide" id="run" type="button" style="margin-top:10px" data-en="Save PDF">Simpan PDF</button>
+<div class="docname" style="margin-top:12px"><span class="fname" id="docname"></span><button class="btn ghost small" id="change" type="button" data-en="Change">Ganti</button></div></section>
+<section class="panel"><h2 data-en="Apply the official e-Meterai">Bubuhkan yang resmi</h2>
+<ol class="steps"><li data-en="Save the PDF from here.">Simpan PDF dari sini.</li><li data-en="Sign in to an official distributor, upload the PDF and place the e-Meterai over the marked space.">Masuk ke distributor resmi, unggah PDF, lalu taruh e-Meterai di ruang yang ditandai.</li><li data-en="Do not edit the PDF afterwards, or its digital seal becomes invalid.">Jangan ubah PDF setelahnya, karena segel digitalnya bisa tidak valid.</li></ol>
+<div class="official"><a class="btn ghost" href="https://e-meterai.co.id/" target="_blank" rel="noopener">e-meterai.co.id (Peruri)</a><a class="btn ghost" href="https://verification.peruri.co.id" target="_blank" rel="noopener" data-en="Verify an e-Meterai">Cek keaslian e-Meterai</a></div></section>
+</div></div>
+<div id="out"></div></div>
+</main>
+<footer data-footer></footer>
+<script src="app.js"></script>
+<script src="placer.js"></script>
+<script>
+const C = Converty, { L } = C, $ = id => document.getElementById(id);
+
+let file = null, bytes = null;
+const placer = C.placer($('stage'), { onChange: () => $('out').replaceChildren() });
+const picker = C.picker($('drop'), { kinds: ['pdf', 'docx', 'image'], onFiles: async ([f]) => {
+  C.toast(L('Membuka dokumen…', 'Opening document…'));
+  $('drop').hidden = true; $('work').hidden = false;
+  try {
+    const b = await C.toPdfBytes(f, 'a4'); await placer.loadPdf(b);
+    bytes = b; file = f; $('docname').textContent = f.name; $('why').hidden = true; checks();
+  } catch (err) { console.error(err); if (!file) { $('drop').hidden = false; $('work').hidden = true; } C.toast(C.errorText(err)); }
+} });
+$('change').onclick = () => picker.open();
+const LIMIT = 800 * 1024;
+function checks() {
+  if (!bytes) return;
+  const sealed = C.hasDigitalSignature(bytes);
+  const a4 = placer.pages().every(p => Math.abs(Math.min(p.w, p.h) - 595.3) < 6 && Math.abs(Math.max(p.w, p.h) - 841.9) < 6);
+  const small = bytes.length <= LIMIT;
+  $('mark').disabled = $('run').disabled = sealed;
+  const row = (ok, t, d) => C.h('li', { class: ok ? 'ok' : '' }, C.h('i', ok ? { html: C.ICON.check } : {}, ok ? null : '!'), C.h('div', {}, C.h('strong', {}, t), d));
+  $('checks').replaceChildren(
+    row(small, L('Ukuran ', 'Size ') + C.size(bytes.length), small ? L('Di bawah 800 KB, batas yang umum di portal.', 'Under 800 KB, the usual portal limit.') : C.h('span', {}, L('Portal umumnya membatasi 800 KB. ', 'Portals usually limit files to 800 KB. '), C.h('a', { href: 'kompres.html' }, L('Kompres dulu', 'Compress it first')))),
+    row(a4, L('Kertas A4', 'A4 paper'), a4 ? L('Semua halaman A4.', 'Every page is A4.') : L('Ada halaman yang bukan A4. Portal bisa menolaknya.', 'Some pages are not A4. The portal may reject them.')),
+    row(!sealed, L('Segel digital', 'Digital seal'), sealed ? L('Sudah ada tanda tangan digital atau e-Meterai. Jangan diubah di sini.', 'It already has a digital signature or e-Meterai. Do not edit it here.') : L('Belum ada, aman untuk diubah.', 'None yet, safe to edit.')),
+    row(false, L('Tanda tangan', 'Signature'), C.h('span', {}, L('Pastikan dokumen ditandatangani sebelum diberi e-Meterai. ', 'Make sure it is signed before the e-Meterai is applied. '), C.h('a', { href: 'sign.html' }, L('Tanda tangani', 'Sign it')))));
+}
+C.onLang(checks);
+function marker() {
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 420;
+  x.strokeStyle = '#8a9a94'; x.lineWidth = 4; x.setLineDash([16, 12]); x.strokeRect(4, 4, 412, 412);
+  x.fillStyle = '#6b7c75'; x.textAlign = 'center'; x.font = '600 40px sans-serif'; x.fillText('RUANG', 210, 185); x.fillText('e-METERAI', 210, 235);
+  x.font = '26px sans-serif'; x.fillText('(belum dibubuhkan)', 210, 285); return c.toDataURL();
+}
+$('mark').onclick = () => {
+  const p = placer.pages()[0]; placer.add(marker(), 1, Math.min(.3, 85 / Math.min(p.w, 900)), .55, .74);
+  if (innerWidth <= 1000) $('stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  C.toast(L('Geser ke sebelah kiri tanda tangan, jangan sampai bertumpuk.', 'Drag it to the left of the signature, without overlapping.'));
+};
+C.job($('run'), $('out'), async step => {
+  await step(L('Menyimpan PDF…', 'Saving PDF…'), .5);
+  const blob = placer.marks().length ? await placer.exportPdf() : new Blob([bytes], { type: 'application/pdf' });
+  return { items: [{ name: C.stem(file.name) + '-siap-meterai.pdf', blob }], note: L('Dokumen ini belum bermeterai. Lanjutkan di portal resmi.', 'This document is not stamped yet. Continue on an official portal.') };
+});
+</script>
+</body>
+</html>

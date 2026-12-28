@@ -2,150 +2,62 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title data-i18n="page.title">Converty - Convert all your document privately</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Converty — Urus dokumen tanpa mengunggahnya</title>
+<meta name="description" content="Gabung, ubah, kompres, dan tanda tangani dokumen langsung di peramban. Berkas tidak pernah diunggah.">
+<meta name="theme-color" content="#0a3f3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 7a3 3 0 013-3h11v18a3 3 0 01-3 3H4z' fill='%23ffb627'/%3E%3Cpath d='M12 10h10l6 6v9a3 3 0 01-3 3H12z' fill='%230f766e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="watermark" aria-hidden="true"><span>haritech</span></div>
-
-<div class="container">
-
-<header class="site-header">
-  <span class="site-title" data-i18n="site.title">Meja Dokumen</span>
-  <div class="lang-toggle">
-    <button class="lang-btn active" data-lang="id" onclick="setLang('id')">ID</button>
-    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-  </div>
-</header>
-
-<div class="hero">
-  <svg class="hero-decor" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 2L25 12L36 14L28 22L30 34L20 28L10 34L12 22L4 14L15 12Z"/></svg>
-  <h1 data-i18n="page.title">Meja Dokumen</h1>
-  <p data-i18n="page.desc">Alat PDF yang berjalan di peramban Anda. Tidak ada data yang dikirim ke server.</p>
-  <p class="hero-sub" data-i18n="page.sub">Kompres, ubah, gabung, dan tanda tangani — semua gratis.</p>
-</div>
-
-<div class="tool-grid">
-  <a href="kompres.html" class="tool-card">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-    <h2 class="name" data-i18n="tool1.name">Kompres PDF</h2>
-    <p class="desc" data-i18n="tool1.desc">Perkecil ukuran berkas PDF.</p>
-    <span class="arrow">&rarr;</span>
-  </a>
-
-  <a href="word-pdf.html" class="tool-card">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-    <h2 class="name" data-i18n="tool2.name">Word &rarr; PDF</h2>
-    <p class="desc" data-i18n="tool2.desc">Ubah .docx ke PDF.</p>
-    <span class="arrow">&rarr;</span>
-  </a>
-
-  <a href="gambar-pdf.html" class="tool-card">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-    <h2 class="name" data-i18n="tool3.name">Gambar &rarr; PDF</h2>
-    <p class="desc" data-i18n="tool3.desc">Buat PDF dari gambar.</p>
-    <span class="arrow">&rarr;</span>
-  </a>
-
-  <a href="gabung.html" class="tool-card">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-    <h2 class="name" data-i18n="tool4.name">Gabung PDF</h2>
-    <p class="desc" data-i18n="tool4.desc">Gabungkan beberapa PDF.</p>
-    <span class="arrow">&rarr;</span>
-  </a>
-
-  <a href="pdf-gambar.html" class="tool-card">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
-    <h2 class="name" data-i18n="tool5.name">PDF &rarr; Gambar</h2>
-    <p class="desc" data-i18n="tool5.desc">Ekstrak halaman sebagai PNG.</p>
-    <span class="arrow">&rarr;</span>
-  </a>
-
-  <a href="sign.html" class="tool-card">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a3 3 0 016 0v4a1 1 0 001 1h3a1 1 0 001-1v-2"/><path d="M20 17a3 3 0 01-6 0v-4"/><path d="M14 14a3 3 0 01-6 0"/><path d="M5 14v-3a7 7 0 0114 0v3"/></svg>
-    <h2 class="name" data-i18n="tool6.name">Tanda Tangan</h2>
-    <p class="desc" data-i18n="tool6.desc">Bubuhkan tanda tangan ke PDF, gambar, atau dokumen.</p>
-    <span class="arrow">&rarr;</span>
-  </a>
-</div>
-
-</div>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-left">
-      <p data-i18n="footer.privacy">Privasi: semua pemrosesan lokal.</p>
-    </div>
-    <div class="footer-right">
-      <p><span class="brand-badge">haritech</span></p>
-    </div>
-  </div>
-</footer>
-
+<header data-header></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><h1 data-en="Handle documents without uploading them.">Urus dokumen tanpa mengunggahnya.</h1>
+<p class="lead" data-en="Merge, convert, compress and sign right in your browser. Your files stay on your device.">Gabung, ubah, kompres, dan tanda tangani langsung di peramban. Berkas tetap di perangkat Anda.</p></div>
+<div class="desk"><button class="home-drop" id="drop" type="button"><strong data-en="Drop a file here">Taruh berkas di sini</strong><span class="muted" data-en="PDF, Word or photo. We will show the tools that fit.">PDF, Word, atau foto. Kami tunjukkan alat yang cocok.</span><span class="btn" data-en="Choose file">Pilih berkas</span></button>
+<div class="home-drop" id="suggest" hidden></div></div>
+</div></section>
+<section class="wrap tools"><h2 data-en="Or pick a tool">Atau pilih alatnya</h2><div class="grid">
+<a class="tool big" href="sign.html"><svg viewBox="0 0 150 84" aria-hidden="true"><g class=""><path d="M4 6h50l10 10v62h-60z" fill="#fff" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><path d="M14 24h34M14 34h38M14 44h26" stroke="#b9cdc6" stroke-width="3" stroke-linecap="round"/></g><g class="to"><path d="M44 62c8-22 16-24 14-10s8 4 13-4 5 12 12 6 10-10 14-4 12 2 18-2" stroke="#0f766e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M119 44l18-30 9 5-18 30-10 5z" fill="#ffb627" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/></g></svg><div><h3 data-en="Sign">Tanda tangan</h3><p data-en="Draw, type or upload a signature, then drag it into place.">Gambar, ketik, atau unggah tanda tangan, lalu geser ke tempatnya.</p></div></a>
+<a class="tool big" href="gabung.html"><svg viewBox="0 0 150 84" aria-hidden="true"><g class=""><path d="M4 6h30l10 10v42h-40z" fill="#ffdf9e" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><path d="M12 24h24" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/><path d="M12 33h24" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/><path d="M12 42h24" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/><path d="M12 51h14" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/></g><g class=""><path d="M16 22h30l10 10v42h-40z" fill="#d3ebe5" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><path d="M24 40h24" stroke="#7fb5aa" stroke-width="3" stroke-linecap="round"/><path d="M24 49h24" stroke="#7fb5aa" stroke-width="3" stroke-linecap="round"/><path d="M24 58h24" stroke="#7fb5aa" stroke-width="3" stroke-linecap="round"/><path d="M24 67h14" stroke="#7fb5aa" stroke-width="3" stroke-linecap="round"/></g><path d="M66 42h18m-7-7l7 7-7 7" stroke="#0f766e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="to"><path d="M94 8h40l10 10v56h-50z" fill="#fff" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><path d="M102 26h34" stroke="#b9cdc6" stroke-width="3" stroke-linecap="round"/><path d="M102 35h34" stroke="#b9cdc6" stroke-width="3" stroke-linecap="round"/><path d="M102 44h34" stroke="#b9cdc6" stroke-width="3" stroke-linecap="round"/><path d="M102 53h24" stroke="#b9cdc6" stroke-width="3" stroke-linecap="round"/></g></svg><div><h3 data-en="Merge PDF">Gabung PDF</h3><p data-en="Join PDFs and photos. Check and reorder them first.">Satukan PDF dan foto. Lihat isinya dan atur urutannya dulu.</p></div></a>
+<a class="tool" href="word-pdf.html"><svg viewBox="0 0 150 84" aria-hidden="true"><g class=""><path d="M4 12h38l10 10v50h-48z" fill="#d3ebe5" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><path d="M12 30h32" stroke="#7fb5aa" stroke-width="3" stroke-linecap="round"/><path d="M12 39h32" stroke="#7fb5aa" stroke-width="3" stroke-linecap="round"/><path d="M12 48h32" stroke="#7fb5aa" stroke-width="3" stroke-linecap="round"/><path d="M12 57h22" stroke="#7fb5aa" stroke-width="3" stroke-linecap="round"/></g><path d="M62 42h20m-7-7l7 7-7 7" stroke="#0f766e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="to"><path d="M92 12h38l10 10v50h-48z" fill="#fff" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><rect x="86" y="46" width="42" height="18" rx="4" fill="#0f766e"/><text x="107" y="59.500" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></g></svg><div><h3 data-en="Word to PDF">Word ke PDF</h3><p data-en="Turn .docx into PDF.">Ubah .docx menjadi PDF.</p></div></a>
+<a class="tool" href="gambar-pdf.html"><svg viewBox="0 0 150 84" aria-hidden="true"><g class=""><path d="M4 12h38l10 10v50h-48z" fill="#d3ebe5" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><circle cx="19" cy="32" r="5" fill="#ffb627"/><path d="M9 64l14-18 9 10 6-7 9 15z" fill="#0f766e"/></g><path d="M62 42h20m-7-7l7 7-7 7" stroke="#0f766e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="to"><path d="M92 12h38l10 10v50h-48z" fill="#fff" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><rect x="86" y="46" width="42" height="18" rx="4" fill="#0f766e"/><text x="107" y="59.500" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></g></svg><div><h3 data-en="Image to PDF">Gambar ke PDF</h3><p data-en="Make photos into one document.">Jadikan foto satu dokumen.</p></div></a>
+<a class="tool" href="pdf-gambar.html"><svg viewBox="0 0 150 84" aria-hidden="true"><g class=""><path d="M4 12h38l10 10v50h-48z" fill="#fff" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="46" width="42" height="18" rx="4" fill="#0f766e"/><text x="31" y="59.500" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></g><path d="M62 42h20m-7-7l7 7-7 7" stroke="#0f766e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="to"><path d="M92 12h38l10 10v50h-48z" fill="#d3ebe5" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><circle cx="107" cy="32" r="5" fill="#ffb627"/><path d="M97 64l14-18 9 10 6-7 9 15z" fill="#0f766e"/></g></svg><div><h3 data-en="PDF to image">PDF ke gambar</h3><p data-en="Pick pages, save as PNG or JPG.">Pilih halaman, simpan PNG atau JPG.</p></div></a>
+<a class="tool big" href="kompres.html"><svg viewBox="0 0 150 84" aria-hidden="true"><g class=""><path d="M4 4h48l10 10v64h-58z" fill="#ffdf9e" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><path d="M12 22h42" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/><path d="M12 31h42" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/><path d="M12 40h42" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/><path d="M12 49h32" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/></g><path d="M70 42h16m-7-7l7 7-7 7" stroke="#0f766e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="to"><path d="M96 24h20l10 10v28h-30z" fill="#fff" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><path d="M102 40h16M102 47h18M102 54h12" stroke="#b9cdc6" stroke-width="2.500" stroke-linecap="round"/></g></svg><div><h3 data-en="Compress PDF">Kompres PDF</h3><p data-en="Shrink the file and keep text selectable.">Perkecil ukuran, teks tetap bisa disalin.</p></div></a>
+<a class="tool big" href="meterai.html"><svg viewBox="0 0 150 84" aria-hidden="true"><g class=""><path d="M4 6h50l10 10v62h-60z" fill="#fff" stroke="#10231f" stroke-width="2" stroke-linejoin="round"/><path d="M14 24h34M14 34h38" stroke="#b9cdc6" stroke-width="3" stroke-linecap="round"/><rect x="14" y="46" width="24" height="24" fill="#fff3d6" stroke="#10231f" stroke-width="2" stroke-dasharray="4 3"/></g><g class="to"><circle cx="102" cy="42" r="25" fill="#ffb627" stroke="#10231f" stroke-width="2"/><path d="M91 43l8 8 15-17" stroke="#10231f" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div><h3 data-en="Prepare for e-Meterai">Siapkan e-Meterai</h3><p data-en="Check your document and mark the space before official stamping.">Periksa dokumen dan tandai ruang sebelum pembubuhan resmi.</p></div></a>
+</div></section>
+</main>
+<footer data-footer></footer>
+<script src="app.js"></script>
 <script>
-const i18n = {
-  id: {
-    'site.title': 'Meja Dokumen',
-    'page.title': 'Meja Dokumen',
-    'page.desc': 'Alat PDF yang berjalan di peramban Anda. Tidak ada data yang dikirim ke server.',
-    'page.sub': 'Kompres, ubah, gabung, dan tanda tangani — semua gratis.',
-    'tool1.name': 'Kompres PDF',
-    'tool1.desc': 'Perkecil ukuran berkas PDF.',
-    'tool2.name': 'Word → PDF',
-    'tool2.desc': 'Ubah .docx ke PDF.',
-    'tool3.name': 'Gambar → PDF',
-    'tool3.desc': 'Buat PDF dari gambar.',
-    'tool4.name': 'Gabung PDF',
-    'tool4.desc': 'Gabungkan beberapa PDF.',
-    'tool5.name': 'PDF → Gambar',
-    'tool5.desc': 'Ekstrak halaman sebagai PNG.',
-    'tool6.name': 'Tanda Tangan',
-    'tool6.desc': 'Bubuhkan tanda tangan ke PDF, gambar, atau dokumen.',
-    'footer.privacy': 'Privasi: semua pemrosesan lokal.'
-  },
-  en: {
-    'site.title': 'Document Desk',
-    'page.title': 'Document Desk',
-    'page.desc': 'PDF tools that run in your browser. No data is sent to any server.',
-    'page.sub': 'Compress, convert, merge, and sign — all free.',
-    'tool1.name': 'Compress PDF',
-    'tool1.desc': 'Reduce PDF file size.',
-    'tool2.name': 'Word → PDF',
-    'tool2.desc': 'Convert .docx to PDF.',
-    'tool3.name': 'Image → PDF',
-    'tool3.desc': 'Make PDF from images.',
-    'tool4.name': 'Merge PDF',
-    'tool4.desc': 'Combine multiple PDFs.',
-    'tool5.name': 'PDF → Image',
-    'tool5.desc': 'Extract pages as PNG.',
-    'tool6.name': 'Sign',
-    'tool6.desc': 'Add signature to PDF, image, or document.',
-    'footer.privacy': 'Privacy: all processing is local.'
-  }
+const C = Converty, { L } = C, $ = id => document.getElementById(id);
+
+const FITS = {
+  pdf: [['sign', 'Tanda tangani', 'Sign'], ['gabung', 'Gabungkan', 'Merge'], ['kompres', 'Kompres', 'Compress'], ['pdf-gambar', 'Jadikan gambar', 'Convert to images'], ['meterai', 'Siapkan e-Meterai', 'Prepare for e-Meterai']],
+  docx: [['word-pdf', 'Ubah ke PDF', 'Convert to PDF'], ['sign', 'Tanda tangani', 'Sign']],
+  image: [['gambar-pdf', 'Ubah ke PDF', 'Convert to PDF'], ['gabung', 'Gabungkan', 'Merge'], ['sign', 'Tanda tangani', 'Sign']]
 };
-
-function setLang(lang) {
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(function(el) {
-    var key = el.getAttribute('data-i18n');
-    if (i18n[lang] && i18n[lang][key] !== undefined) {
-      el.textContent = i18n[lang][key];
-    }
-  });
-  document.querySelectorAll('.lang-btn').forEach(function(btn) {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-  });
-  localStorage.setItem('lang', lang);
+let picked = null;
+function suggest() {
+  $('drop').hidden = !!picked; $('suggest').hidden = !picked;
+  if (!picked) return;
+  const kinds = [...new Set(picked.map(C.kind))];
+  let list = FITS[kinds[0]].filter(t => kinds.every(k => FITS[k].some(o => o[0] === t[0])));
+  if (picked.length > 1) list = list.filter(t => !['sign', 'meterai', 'pdf-gambar'].includes(t[0]));
+  $('suggest').replaceChildren(
+    C.h('strong', {}, picked.length === 1 ? L('Mau diapakan?', 'What next?') : picked.length + L(' berkas, mau diapakan?', ' files, what next?')),
+    C.h('span', { class: 'muted fname', style: 'max-width:100%' }, list.length ? picked[0].name : L('Pilih jenis berkas yang sama untuk diproses sekaligus.', 'Choose files of the same type to process together.')),
+    C.h('div', { class: 'suggest' }, list.map((t, i) => C.h('button', { class: 'btn' + (i ? ' ghost' : ''), type: 'button', onclick: async () => {
+      try { await C.handoff(picked); location.href = t[0] + '.html#berkas'; } catch (e) { location.href = t[0] + '.html'; }
+    } }, L(t[1], t[2]), C.h('span', { style: 'width:18px', html: C.ICON.right })))),
+    C.h('button', { class: 'btn ghost small', type: 'button', style: 'border:0', onclick: () => { picked = null; suggest(); } }, L('Ganti berkas', 'Choose another')));
 }
-
-(function() {
-  var saved = localStorage.getItem('lang');
-  if (saved && saved !== 'id') setLang(saved);
-})();
+C.onLang(suggest);
+C.picker($('drop'), { kinds: ['pdf', 'docx', 'image'], multiple: true, onFiles: f => { picked = f; suggest(); } });
 </script>
 </body>
 </html>
